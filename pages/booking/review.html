@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+
+        <title>
+            Review Your Request · Request an Appointment | Dr Adam Hassan
+        </title>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    </head>
+
+    <body>
+
+        <header>
+
+            <nav>
+
+                <a href="../../index.html" class="logo-link">
+                    <img src="../../assets/logo/Clinic wordmark.svg" alt="Adam Hassan Skin Health Clinic" class="logo">
+                </a>
+                <ul class="nav-links">
+                    <li>
+                        <a href="../../index.html#home" class="nav-link">
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../../index.html#about" class="nav-link">
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../../index.html#services" class="nav-link">
+                            Services
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../../index.html#testimonials" class="nav-link">
+                            Testimonials
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../../index.html#faq" class="nav-link">
+                            FAQ
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../../index.html#contact" class="nav-link">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+
+                <button class="nav-cta">
+                    <a href="../../index.html">
+                        ← Back to Clinic
+                    </a>
+                </button>
+
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main class="shell">
+
+            <div class="intro">
+                <span class="eyebrow">
+                    APPOINTMENTS · CAIRO
+                </span>
+                <h1>
+                    Request a visit.
+                </h1>
+                <p>
+                    Choose what you’d like help with and when you can come in. The clinic team confirms your appointment time separately.
+                </p>
+            </div>
+
+            <div class="layout">
+
+                <section class="panel" aria-label="Appointment request">
+
+                    <ol class="steps" aria-label="Booking progress">
+                        <li>
+                            <a href="booking.html">
+                                <span>1</span> Visit details
+                            </a>
+                        </li>
+                        <li>
+                            <a href="details.html">
+                                <span>2</span> Your details
+                            </a>
+                        </li>
+                        <li aria-current="step">
+                            <a href="review.html">
+                                <span>3</span> Review
+                            </a>
+                        </li>
+                    </ol>
+
+                    <section id="review">
+                        <h2 tabindex="-1">
+                            Review your request
+                        </h2>
+                        <p>
+                            Check your visit preference and contact details before submitting.
+                        </p>
+                        <dl class="review">
+                            <div>
+                                <dt>
+                                    Service
+                                </dt>
+                                <dd id="review-service"></dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    Preferred date and time
+                                </dt>
+                                <dd id="review-when"></dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    Full name
+                                </dt>
+                                <dd id="review-name"></dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    Phone number
+                                </dt>
+                                <dd id="review-phone"></dd>
+                            </div>
+                        </dl>
+                        <div class="actions">
+                            <button type="button" class="secondary" data-go="details">
+                                Edit your details
+                            </button>
+                            <button type="button" class="primary" id="send">
+                                Submit demo request <span class="arrow">↗</span>
+                            </button>
+                        </div>
+                        <p class="notice">
+                            This demo keeps your entries in this page only and sends nothing.
+                        </p>
+                    </section>
+
+                </section>
+
+                <aside class="side" aria-labelledby="side-title">
+                    <img src="../../assets/images/hero.png" alt="Dr. Adam Hassan, Specialist Dermatologist">
+                    <div class="aside-copy">
+                        <span class="eyebrow">
+                            YOUR APPOINTMENT
+                        </span>
+                        <h3 id="side-title">
+                            Dr. Adam Hassan
+                        </h3>
+                        <dl class="summary">
+                            <div>
+                                <dt>
+                                    Location
+                                </dt>
+                                <dd>
+                                    Fifth Settlement, New Cairo
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    Service
+                                </dt>
+                                <dd id="summary-service">
+                                    Choose a service
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    Date &amp; time preference
+                                </dt>
+                                <dd id="summary-when">
+                                    Choose a date and time
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </aside>
+
+            </div>
+
+        </main>
+
+        <footer>
+
+            <div class="footer-columns">
+                <div class="footer-column-logo">
+                    <a href="../../index.html#home">
+                        <img src="../../assets/logo/Clinic wordmark-2.svg" alt="Adam Hassan Skin Health Clinic">
+                    </a>
+                    <p>
+                        Specialist dermatology and aesthetic<br>
+                        care in New Cairo.
+                    </p>
+                </div>
+                <div class="footer-column-explore">
+                    <h3>
+                        EXPLORE
+                    </h3>
+                    <ul>
+                        <li>
+                            <a href="../../index.html#about">
+                                About
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../index.html#services">
+                                Services
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../index.html#testimonials">
+                                Testimonials
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../index.html#faq">
+                                FAQ
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../index.html#contact">
+                                Contact
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-column-services">
+                    <h3>
+                        SERVICES
+                    </h3>
+                    <ul>
+                        <li>
+                            <a href="#service-acne" data-detail="acne">
+                                Acne &amp; Scars
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#service-rejuvenation" data-detail="rejuvenation">
+                                Skin Rejuvenation
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#service-laser" data-detail="laser">
+                                Laser Treatments
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#service-medical" data-detail="medical">
+                                Medical Dermatology
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-column-contact">
+                    <h3>
+                        CONTACT
+                    </h3>
+                    <ul>
+                        <li>
+                            <a href="tel:+201000000000">
+                                +20 10 XXXX XXXX
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:hello@adamhassan.example">
+                                hello@adamhassan.example
+                            </a>
+                        </li>
+                        <li class="footer-social-links">
+                            <a href="#social" data-detail="social">
+                                Instagram <span class="arrow">↗</span>
+                            </a>
+                            <a href="#social" data-detail="social">
+                                Facebook <span class="arrow">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <img src="../../assets/Icon/Divider copy.svg" alt="">
+                <div class="footer-bottom-content">
+                    <div class="footer-bottom-content-rights">
+                        <p>
+                            © 2026 Adam Hassan Skin Health Clinic
+                        </p>
+                        <p>
+                            Fictional clinic concept for a design portfolio.
+                        </p>
+                    </div>
+                    <div class="footer-legal-links">
+                        <ul>
+                            <li>
+                                <a href="#privacy" data-detail="privacy">
+                                    Privacy Policy
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#terms" data-detail="terms">
+                                    Terms
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </footer>
+
+        <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+            <div class="detail-dialog-card">
+                <p class="detail-dialog-eyebrow" id="detail-eyebrow"></p>
+                <h2 class="detail-dialog-title" id="detail-title"></h2>
+                <div class="detail-dialog-body" id="detail-body"></div>
+                <button type="button" class="detail-dialog-close" id="detail-close">
+                    Close <span aria-hidden="true">×</span>
+                </button>
+            </div>
+        </dialog>
+
+        <script src="script.js"></script>
+
+    </body>
+
+</html>

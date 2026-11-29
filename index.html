@@ -60,7 +60,7 @@
                 </ul>
                 
                 <button class="nav-cta">
-                    <a href="#book-a-visit">
+                    <a href="pages/booking/booking.html">
                         Book an Appointment <span class="arrow">↗</span>
                     </a>
                 </button>
@@ -89,7 +89,7 @@
                         </p>
                         <div class="hero-buttons">
                             <button class="primary">
-                                <a href="#book-a-visit">
+                                <a href="pages/booking/booking.html">
                                     Book an Appointment <span class="arrow">↗</span>
                                 </a>
                             </button>
@@ -189,8 +189,8 @@
                     <p>
                         I'll explain what I see, talk through the choices with you and make sure you leave knowing what comes next.
                     </p>
-                    <a href="#clinic-approach">
-                        <button>
+                    <a href="#meet-dr-adam" data-detail="meet-dr-adam">
+                        <button type="button">
                             Learn More About Dr. Adam ↗
                         </button> 
                     </a>
@@ -215,12 +215,12 @@
                     <article class="service-card">
                         <img src="assets/Icon/Vector.svg" alt="">
                         <h3>
-                            Acne & Acne Scar Treatment
+                            Acne &amp; Acne Scar Treatment
                         </h3>
                         <p>
                             A plan for active breakouts and lingering marks, tailored to your skin and routine
                         </p>
-                        <a href="#book-a-visit">
+                        <a href="#service-acne" data-detail="acne">
                             Learn More ↗
                         </a>
                     </article>
@@ -232,7 +232,7 @@
                         <p>
                             Discuss options for uneven tone, texture, and signs of ageing
                         </p>
-                        <a href="#book-a-visit">
+                        <a href="#service-rejuvenation" data-detail="rejuvenation">
                             Learn More ↗
                         </a>
                     </article>
@@ -244,7 +244,7 @@
                         <p>
                             Explore laser options for concerns such as pigmentation and unwanted hair.
                         </p>
-                        <a href="#book-a-visit">
+                        <a href="#service-laser" data-detail="laser">
                             Learn More ↗
                         </a>
                     </article>
@@ -256,7 +256,7 @@
                         <p>
                             Understand what may be behind shedding, thinning or an irritated scalp.
                         </p>
-                        <a href="#book-a-visit">
+                        <a href="#service-hair" data-detail="hair">
                             Learn More ↗
                         </a>
                     </article>
@@ -268,7 +268,7 @@
                         <p>
                             Assessment and ongoing care for eczema, rosacea, psoriasis and other skin conditions.
                         </p>
-                        <a href="#book-a-visit">
+                        <a href="#service-medical" data-detail="medical">
                             Learn More ↗
                         </a>
                     </article>
@@ -280,7 +280,7 @@
                         <p>
                             A focused assessment of new or changing moles, with guidance on what to watch for.
                         </p>
-                        <a href="#book-a-visit">
+                        <a href="#service-screening" data-detail="screening">
                             Learn More ↗
                         </a>
                     </article>
@@ -487,7 +487,7 @@
                         Call +20 10 XXXX XXXX
                     </p>
                     <button class="book-a-visit-cta">
-                        <a href="https://wa.me/201000000000" target="_blank" rel="noopener noreferrer">
+                        <a href="#whatsapp" data-detail="whatsapp">
                             Message on WhatsApp <span class="arrow">↗</span>
                         </a>
                     </button>
@@ -728,7 +728,7 @@
                             hello@adamhassan.example
                         </a>
                     </p>
-                    <a href="https://maps.google.com/?q=Fifth+Settlement,+New+Cairo,+Egypt" target="_blank" rel="noopener noreferrer" class="visit-directions-link">
+                    <a href="#location" data-detail="location" class="visit-directions-link">
                         <button type="button">
                             Get Directions <span class="arrow">↗</span>
                         </button>
@@ -795,22 +795,22 @@
                     </h3>
                     <ul>
                         <li>
-                            <a href="#services">
+                            <a href="#service-acne" data-detail="acne">
                                 Acne &amp; Scars
                             </a>
                         </li>
                         <li>
-                            <a href="#services">
+                            <a href="#service-rejuvenation" data-detail="rejuvenation">
                                 Skin Rejuvenation
                             </a>
                         </li>
                         <li>
-                            <a href="#services">
+                            <a href="#service-laser" data-detail="laser">
                                 Laser Treatments
                             </a>
                         </li>
                         <li>
-                            <a href="#services">
+                            <a href="#service-medical" data-detail="medical">
                                 Medical Dermatology
                             </a>
                         </li>
@@ -832,10 +832,10 @@
                             </a>
                         </li>
                         <li class="footer-social-links">
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                            <a href="#social" data-detail="social">
                                 Instagram <span class="arrow">↗</span>
                             </a>
-                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                            <a href="#social" data-detail="social">
                                 Facebook <span class="arrow">↗</span>
                             </a>
                         </li>
@@ -856,12 +856,12 @@
                     <div class="footer-legal-links">
                         <ul>
                             <li>
-                                <a href="#home">
+                                <a href="#privacy" data-detail="privacy">
                                     Privacy Policy
                                 </a>
                             </li>
                             <li>
-                                <a href="#home">
+                                <a href="#terms" data-detail="terms">
                                     Terms
                                 </a>
                             </li>
@@ -871,6 +871,17 @@
             </div>
 
         </footer>
+
+        <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+            <div class="detail-dialog-card">
+                <p class="detail-dialog-eyebrow" id="detail-eyebrow"></p>
+                <h2 class="detail-dialog-title" id="detail-title"></h2>
+                <div class="detail-dialog-body" id="detail-body"></div>
+                <button type="button" class="detail-dialog-close" id="detail-close">
+                    Close <span aria-hidden="true">×</span>
+                </button>
+            </div>
+        </dialog>
 
         <script src="script.js">
 

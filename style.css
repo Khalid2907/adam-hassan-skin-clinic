@@ -1900,11 +1900,108 @@ footer {
 
 }
 
+.detail-dialog {
+
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0.75rem;
+    background-color: var(--Warm-cream);
+    color: var(--Primary-green);
+    width: min(26.25rem, calc(100% - 2rem));
+    box-shadow: 0 1.25rem 3.25rem rgba(20, 46, 33, 0.22);
+
+}
+
+.detail-dialog::backdrop {
+
+    background-color: rgba(16, 47, 38, 0.45);
+    backdrop-filter: blur(2px);
+
+}
+
+.detail-dialog-card {
+
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+}
+
+.detail-dialog-eyebrow {
+
+    font-family: var(--Font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--Muted-green-gray);
+    margin-bottom: 0.875rem;
+
+}
+
+.detail-dialog-title {
+
+    font-family: var(--Font-serif);
+    font-size: 2.375rem;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--Primary-green);
+    margin-bottom: 1.125rem;
+
+}
+
+.detail-dialog-body {
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+}
+
+.detail-dialog-body p {
+
+    font-family: var(--Font-sans);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--Muted-green-gray);
+
+}
+
+.detail-dialog-close {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--Pale-sage);
+    color: var(--Primary-green);
+    padding: 0.75rem 1.125rem;
+    border-radius: 0.375rem;
+    font-family: var(--Font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color 0.2s ease;
+
+}
+
+.detail-dialog-close:hover {
+
+    background-color: var(--Soft-sage);
+
+}
+
 @media (max-width: 1024px) {
 
     nav {
 
         padding: 1.125rem 2.5rem;
+        position: relative;
 
     }
 
@@ -1913,6 +2010,25 @@ footer {
     .nav-cta {
 
         display: none;
+
+    }
+
+    .nav-links.is-open {
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        position: absolute;
+        top: 100%;
+        left: 2.5rem;
+        right: 2.5rem;
+        background-color: var(--Off-white);
+        border: 1px solid var(--Lightgreen-gray);
+        border-radius: 0.5rem;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 0.75rem 1.75rem rgba(20, 46, 33, 0.12);
+        z-index: 20;
 
     }
 
