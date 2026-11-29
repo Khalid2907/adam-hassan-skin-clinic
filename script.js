@@ -4,11 +4,13 @@ const menuButton = document.querySelector(".mobile-menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const links = document.querySelectorAll(".nav-link");
 const faqButtons = document.querySelectorAll(".common-questions-container-card-button");
+const form = document.querySelector(".appointment-form");
 
 console.log(menuButton);
 console.log(navLinks);
 console.log(links);
 console.log(faqButtons);
+console.log(form);
 
 function initMobileNavigation () {
 
@@ -86,14 +88,73 @@ function initFAQ () {
 
 };
 
-function initAppointmentFrom () {
+function initAppointmentForm () {
 
+    if (!form) {
+        return;
+    };
 
-    
+    const formName = form.querySelector(".form-name");
+    const formPhone = form.querySelector(".form-phone");
+    const formService = form.querySelector(".form-service");
+    const formDate = form.querySelector(".form-date");
+    const formFooter = document.querySelector(".book-a-visit-request-form-footer");
+    const fields = [formName, formPhone, formService, formDate];
+
+    fields.forEach((field) => {
+        if (!field) return;
+        field.addEventListener("input", () => {
+            field.classList.remove("is-invalid");
+        });
+        field.addEventListener("change", () => {
+            field.classList.remove("is-invalid");
+        });
+    });
+
+    form.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const name = formName.value.trim();
+        const phone = formPhone.value.trim();
+        const service = formService.value;
+        const date = formDate.value;
+
+        let hasError = false;
+
+        fields.forEach((field) => {
+            if (!field || !field.value.trim()) {
+                if (field) field.classList.add("is-invalid");
+                hasError = true;
+            } else {
+                field.classList.remove("is-invalid");
+            }
+        });
+
+        if (hasError) {
+            if (formFooter) {
+                formFooter.textContent = "Please fill in your name, phone number, preferred service, and preferred date.";
+                formFooter.classList.remove("is-success");
+                formFooter.classList.add("is-error");
+            }
+            return;
+        }
+
+        console.log({ name, phone, service, date });
+
+        if (formFooter) {
+            formFooter.textContent = `Thank you, ${name}. Your request for ${service} (${date}) has been received. We will contact you at ${phone} shortly.`;
+            formFooter.classList.remove("is-error");
+            formFooter.classList.add("is-success");
+        }
+
+        form.reset();
+
+    });
+  
 };
-
 
 
 initMobileNavigation();
 initFAQ();
-initAppointmentFrom();
+initAppointmentForm();

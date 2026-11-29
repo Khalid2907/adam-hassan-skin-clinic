@@ -1340,6 +1340,13 @@ nav ul a:hover,
 
 }
 
+.form-field input.is-invalid,
+.form-field select.is-invalid {
+
+    border-color: #B42318;
+
+}
+
 .form-submit-link {
 
     display: inline-block;
@@ -1350,6 +1357,8 @@ nav ul a:hover,
 .form-submit-btn,
 .book-a-visit-request-form button {
 
+    grid-column: 1 / -1;
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1381,6 +1390,20 @@ nav ul a:hover,
     font-weight: 400;
     color: var(--Muted-green-gray);
     line-height: 1.4;
+
+}
+
+.book-a-visit-request-form-footer.is-error {
+
+    color: #B42318;
+    font-weight: 500;
+
+}
+
+.book-a-visit-request-form-footer.is-success {
+
+    color: var(--Primary-green);
+    font-weight: 500;
 
 }
 

@@ -496,61 +496,61 @@
                     <h3>
                         Request an appointment
                     </h3>
-                    <form action="#">
+                    <form action="#" class="appointment-form" novalidate>
                         <div class="form-field">
                             <label for="name">
                                 Full name
                             </label>
-                            <input type="text" id="name" name="name" placeholder="Your full name">
+                            <input type="text" id="name" name="name" class="form-name" placeholder="Your full name" required>
                         </div>
                         <div class="form-field">
                             <label for="phone">
                                 Phone number
                             </label>
-                            <input type="tel" id="phone" name="phone" placeholder="+20">
+                            <input type="tel" id="phone" name="phone" class="form-phone" placeholder="+20" required>
                         </div>
                         <div class="form-field">
                             <label for="service">
                                 Preferred service
                             </label>
-                            <select name="service" id="service">
+                            <select name="service" id="service" class="form-service" required>
                                 <option value="" disabled selected>
                                     Choose a service ⌄
                                 </option>
-                                <option value="acne-care">
+                                <option value="Acne Care">
                                     Acne Care
                                 </option>
-                                <option value="skin-consultation">
+                                <option value="Skin Consultation">
                                     Skin Consultation
                                 </option>
-                                <option value="hair-scalp-care">
+                                <option value="Hair &amp; Scalp Care">
                                     Hair &amp; Scalp Care
                                 </option>
-                                <option value="medical-dermatology">
+                                <option value="Medical Dermatology">
                                     Medical Dermatology
                                 </option>
-                                <option value="skin-lesions-biopsy">
+                                <option value="Skin Lesions &amp; Biopsy">
                                     Skin Lesions &amp; Biopsy
                                 </option>
-                                <option value="nail-care">
+                                <option value="Nail Care">
                                     Nail Care
                                 </option>
-                                <option value="cosmetic-dermatology">
+                                <option value="Cosmetic Dermatology">
                                     Cosmetic Dermatology
                                 </option>
-                                <option value="laser-treatments">
+                                <option value="Laser Treatments">
                                     Laser Treatments
                                 </option>
-                                <option value="injectables">
+                                <option value="Injectables">
                                     Injectables
                                 </option>
-                                <option value="microneedling">
+                                <option value="Microneedling">
                                     Microneedling
                                 </option>
-                                <option value="chemical-peels">
+                                <option value="Chemical Peels">
                                     Chemical Peels
                                 </option>
-                                <option value="skin-care-prescription">
+                                <option value="Skin Care Prescription">
                                     Skin Care Prescription
                                 </option>
                             </select>
@@ -559,28 +559,26 @@
                             <label for="date">
                                 Preferred date
                             </label>
-                            <select name="date" id="date">
+                            <select name="date" id="date" class="form-date" required>
                                 <option value="" disabled selected>
                                     Select a date ⌄
                                 </option>
-                                <option value="this-week">
+                                <option value="This week">
                                     This week
                                 </option>
-                                <option value="next-week">
+                                <option value="Next week">
                                     Next week
                                 </option>
-                                <option value="flexible">
+                                <option value="Flexible">
                                     Flexible
                                 </option>
                             </select>
                         </div>
-                    </form>
-                    <a href="#" class="form-submit-link">
-                        <button type="button" class="form-submit-btn">
+                        <button type="submit" class="form-submit-btn">
                             Request an appointment <span class="arrow">↗</span>
                         </button>
-                    </a>
-                    <p class="book-a-visit-request-form-footer">
+                    </form>
+                    <p class="book-a-visit-request-form-footer" role="status" aria-live="polite">
                         The team will confirm your appointment time. Demo form.
                     </p>
                 </div>
