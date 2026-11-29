@@ -1455,7 +1455,7 @@ nav ul a:hover,
 
 }
 
-.common-questions-container-card:first-child {
+.common-questions-container-card.is-open {
 
     background-color: var(--Pale-sage);
     padding: 1.25rem 1.375rem;
@@ -1504,6 +1504,50 @@ nav ul a:hover,
     line-height: 1.55;
     color: var(--Muted-green-gray);
     max-width: 41.5rem;
+
+}
+
+.common-questions-container-card-button {
+    
+    border: none;
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+    cursor: pointer;
+
+}
+
+.common-questions-container-card-button h3,
+.common-questions-container-card-button span {
+
+    font-family: var(--Font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--Primary-green);
+
+}
+
+.common-questions-container-card-button img {
+
+    width: 0.75rem;
+    height: 0.75rem;
+
+}
+
+.common-questions-container-card-answer-container {
+
+    margin-top: 0.625rem;
+
+}
+
+.common-questions-container-card-answer-container[hidden] {
+
+    display: none;
 
 }
 
