@@ -149,8 +149,8 @@ nav {
 
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     z-index: 10;
 
     padding: 1rem 2.5rem;
@@ -336,21 +336,13 @@ nav ul a:hover,
 
 }
 
-.hero-buttons button {
+.hero-buttons a {
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 0.375rem;
     transition: background-color 0.2s ease, border-color 0.2s ease;
-
-}
-
-.hero-buttons button a {
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: 0.5rem;
     padding: 0.9375rem 1.375rem;
     font-family: var(--Font-sans);
@@ -369,12 +361,6 @@ nav ul a:hover,
 
 }
 
-.hero-buttons .primary a {
-
-    color: var(--Off-white);
-
-}
-
 .hero-buttons .primary:hover {
 
     background-color: var(--Deep-green);
@@ -387,12 +373,6 @@ nav ul a:hover,
     background-color: transparent;
     color: var(--Primary-green);
     border: 1px solid var(--Lightgreen-gray);
-
-}
-
-.hero-buttons .secondary a {
-
-    color: var(--Primary-green);
 
 }
 
@@ -540,7 +520,7 @@ nav ul a:hover,
     font-family: var(--Font-sans);
     font-weight: 300;
     color: var(--Muted-green-gray);
-    margin-left: 0;
+    margin-inline-start: 0;
 
 }
 
@@ -631,12 +611,7 @@ nav ul a:hover,
 
 .about-content a {
 
-    display: inline-block;
     margin-top: 0.75rem;
-
-}
-
-.about-content button {
 
     display: inline-flex;
     align-items: center;
@@ -656,7 +631,7 @@ nav ul a:hover,
 
 }
 
-.about-content button:hover {
+.about-content a:hover {
 
     background-color: var(--Pale-sage);
 
@@ -1234,13 +1209,6 @@ nav ul a:hover,
     color: var(--Primary-green);
     border-radius: 0.375rem;
     transition: opacity 0.2s ease, transform 0.15s ease;
-
-}
-
-.book-a-visit-cta a {
-
-    display: inline-flex;
-    align-items: center;
     gap: 0.5rem;
     padding: 0.9375rem 1.375rem;
     color: var(--Primary-green);
@@ -1540,7 +1508,7 @@ nav ul a:hover,
     justify-content: space-between;
     align-items: center;
     gap: 1.5rem;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 
 }
@@ -1659,12 +1627,7 @@ nav ul a:hover,
 
 .visit-directions-link {
 
-    display: inline-block;
     margin-top: 0.375rem;
-
-}
-
-.visit-the-clinic-content button {
 
     display: inline-flex;
     align-items: center;
@@ -1684,7 +1647,7 @@ nav ul a:hover,
 
 }
 
-.visit-the-clinic-content button:hover {
+.visit-directions-link:hover {
 
     background-color: var(--Pale-sage);
 
@@ -2021,8 +1984,8 @@ footer {
         gap: 1rem;
         position: absolute;
         top: 100%;
-        left: 2.5rem;
-        right: 2.5rem;
+        inset-inline-start: 2.5rem;
+        inset-inline-end: 2.5rem;
         background-color: var(--Off-white);
         border: 1px solid var(--Lightgreen-gray);
         border-radius: 0.5rem;
@@ -2391,4 +2354,16 @@ footer {
 
     }
 
+}
+
+@media (min-width: 1025px) and (max-width: 1220px) {
+    .common-questions, .visit-the-clinic {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+}
+
+@media (min-width: 641px) and (max-width: 735px) {
+    .about, .book-a-visit, .visit-the-clinic {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
