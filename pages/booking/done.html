@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" dir="ltr">
 
     <head>
 
-        <title>
+        <title data-i18n="title.done">
             Request Complete · Request an Appointment | Dr Adam Hassan
         </title>
 
         <meta charset="UTF-8">
+        <link rel="icon" href="../../assets/logo/clinic-icon.svg" type="image/svg+xml">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="../../i18n/i18n.js"></script>
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="../../i18n/style.css">
+        <script src="../../i18n/en.js" defer></script>
+        <script src="../../i18n/ar.js" defer></script>
+        <script src="../../i18n/ui.js" defer></script>
+        <script src="script.js" defer></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -24,48 +31,53 @@
             <nav>
 
                 <a href="../../index.html" class="logo-link">
-                    <img src="../../assets/logo/Clinic wordmark.svg" alt="Adam Hassan Skin Health Clinic" class="logo">
+                    <img src="../../assets/logo/Clinic wordmark.svg" alt="Adam Hassan Skin Health Clinic" data-i18n-alt="brand.logo" class="logo">
                 </a>
-                <ul class="nav-links">
+                <ul class="nav-links" id="navigation-links">
                     <li>
-                        <a href="../../index.html#home" class="nav-link">
+                        <a href="../../index.html#home" class="nav-link" data-i18n="nav.home">
                             Home
                         </a>
                     </li>
                     <li>
-                        <a href="../../index.html#about" class="nav-link">
+                        <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">
                             About
                         </a>
                     </li>
                     <li>
-                        <a href="../../index.html#services" class="nav-link">
+                        <a href="../../index.html#services" class="nav-link" data-i18n="nav.services">
                             Services
                         </a>
                     </li>
                     <li>
-                        <a href="../../index.html#testimonials" class="nav-link">
+                        <a href="../../index.html#testimonials" class="nav-link" data-i18n="nav.testimonials">
                             Testimonials
                         </a>
                     </li>
                     <li>
-                        <a href="../../index.html#faq" class="nav-link">
+                        <a href="../../index.html#faq" class="nav-link" data-i18n="nav.faq">
                             FAQ
                         </a>
                     </li>
                     <li>
-                        <a href="../../index.html#contact" class="nav-link">
+                        <a href="../../index.html#contact" class="nav-link" data-i18n="nav.contact">
                             Contact
                         </a>
                     </li>
                 </ul>
 
-                <button class="nav-cta">
-                    <a href="../../index.html">
+                <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="nav.language" dir="ltr" hidden>
+                    <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+                    <button type="button" data-language="ar" lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+                </div>
+
+                <div class="nav-cta">
+                    <a href="../../index.html" data-i18n="nav.return">
                         ← Back to Clinic
                     </a>
-                </button>
+                </div>
 
-                <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <button class="mobile-menu-toggle" aria-controls="navigation-links" aria-label="Toggle navigation menu" data-i18n-aria-label="nav.toggle" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -78,51 +90,51 @@
         <main class="shell">
 
             <div class="intro">
-                <span class="eyebrow">
+                <span class="eyebrow" data-i18n="booking.label">
                     APPOINTMENTS · CAIRO
                 </span>
-                <h1>
+                <h1 data-i18n="booking.title">
                     Request a visit.
                 </h1>
-                <p>
+                <p data-i18n="booking.intro">
                     Choose what you’d like help with and when you can come in. The clinic team confirms your appointment time separately.
                 </p>
             </div>
 
             <div class="layout">
 
-                <section class="panel" aria-label="Appointment request">
+                <section class="panel" aria-label="Appointment request" data-i18n-aria-label="booking.panel">
 
                     <section id="done">
                         <span class="check" aria-hidden="true">
                             ✓
                         </span>
-                        <h2 tabindex="-1">
+                        <h2 tabindex="-1" data-i18n="done.title">
                             Demo request complete.
                         </h2>
-                        <p>
+                        <p data-i18n="done.message">
                             You’ve reached the end of the booking prototype. In a live clinic, the team would call to confirm an available time.
                         </p>
                         <dl class="review">
                             <div>
-                                <dt>
+                                <dt data-i18n="done.service">
                                     Requested service
                                 </dt>
                                 <dd id="done-service"></dd>
                             </div>
                             <div>
-                                <dt>
+                                <dt data-i18n="review.when">
                                     Preferred date and time
                                 </dt>
                                 <dd id="done-when"></dd>
                             </div>
                         </dl>
                         <div class="actions">
-                            <button type="button" class="secondary" id="restart">
+                            <button type="button" class="secondary" id="restart" data-i18n="done.restart">
                                 Start a new request
                             </button>
                             <a href="../../index.html" class="primary">
-                                Return to Homepage <span class="arrow">↗</span>
+                                <span data-i18n="done.home">Return to Homepage</span> <span class="arrow">↗</span>
                             </a>
                         </div>
                     </section>
@@ -130,25 +142,25 @@
                 </section>
 
                 <aside class="side" aria-labelledby="side-title">
-                    <img src="../../assets/images/hero.png" alt="Dr. Adam Hassan, Specialist Dermatologist">
+                    <img src="../../assets/images/hero.png" alt="Dr. Adam Hassan, Specialist Dermatologist" data-i18n-alt="booking.photo">
                     <div class="aside-copy">
-                        <span class="eyebrow">
+                        <span class="eyebrow" data-i18n="summary.label">
                             YOUR APPOINTMENT
                         </span>
-                        <h3 id="side-title">
+                        <h3 id="side-title" data-i18n="summary.doctor">
                             Dr. Adam Hassan
                         </h3>
                         <dl class="summary">
                             <div>
-                                <dt>
+                                <dt data-i18n="summary.location">
                                     Location
                                 </dt>
-                                <dd>
+                                <dd data-i18n="summary.address">
                                     Fifth Settlement, New Cairo
                                 </dd>
                             </div>
                             <div>
-                                <dt>
+                                <dt data-i18n="review.service">
                                     Service
                                 </dt>
                                 <dd id="summary-service">
@@ -156,7 +168,7 @@
                                 </dd>
                             </div>
                             <div>
-                                <dt>
+                                <dt data-i18n="summary.when">
                                     Date &amp; time preference
                                 </dt>
                                 <dd id="summary-when">
@@ -176,93 +188,93 @@
             <div class="footer-columns">
                 <div class="footer-column-logo">
                     <a href="../../index.html#home">
-                        <img src="../../assets/logo/Clinic wordmark-2.svg" alt="Adam Hassan Skin Health Clinic">
+                        <img src="../../assets/logo/Clinic wordmark-2.svg" alt="Adam Hassan Skin Health Clinic" data-i18n-alt="brand.logo">
                     </a>
                     <p>
-                        Specialist dermatology and aesthetic<br>
-                        care in New Cairo.
+                        <span data-i18n="footer.description">Specialist dermatology and aesthetic</span><br>
+                        <span data-i18n="footer.area">care in New Cairo.</span>
                     </p>
                 </div>
                 <div class="footer-column-explore">
-                    <h3>
+                    <h3 data-i18n="footer.explore">
                         EXPLORE
                     </h3>
                     <ul>
                         <li>
-                            <a href="../../index.html#about">
+                            <a href="../../index.html#about" data-i18n="nav.about">
                                 About
                             </a>
                         </li>
                         <li>
-                            <a href="../../index.html#services">
+                            <a href="../../index.html#services" data-i18n="nav.services">
                                 Services
                             </a>
                         </li>
                         <li>
-                            <a href="../../index.html#testimonials">
+                            <a href="../../index.html#testimonials" data-i18n="nav.testimonials">
                                 Testimonials
                             </a>
                         </li>
                         <li>
-                            <a href="../../index.html#faq">
+                            <a href="../../index.html#faq" data-i18n="nav.faq">
                                 FAQ
                             </a>
                         </li>
                         <li>
-                            <a href="../../index.html#contact">
+                            <a href="../../index.html#contact" data-i18n="nav.contact">
                                 Contact
                             </a>
                         </li>
                     </ul>
                 </div>
                 <div class="footer-column-services">
-                    <h3>
+                    <h3 data-i18n="footer.services">
                         SERVICES
                     </h3>
                     <ul>
                         <li>
-                            <a href="#service-acne" data-detail="acne">
+                            <a href="#service-acne" data-detail="acne" data-i18n="footer.acne">
                                 Acne &amp; Scars
                             </a>
                         </li>
                         <li>
-                            <a href="#service-rejuvenation" data-detail="rejuvenation">
+                            <a href="#service-rejuvenation" data-detail="rejuvenation" data-i18n="service.rejuvenation">
                                 Skin Rejuvenation
                             </a>
                         </li>
                         <li>
-                            <a href="#service-laser" data-detail="laser">
+                            <a href="#service-laser" data-detail="laser" data-i18n="service.laser">
                                 Laser Treatments
                             </a>
                         </li>
                         <li>
-                            <a href="#service-medical" data-detail="medical">
+                            <a href="#service-medical" data-detail="medical" data-i18n="service.medical">
                                 Medical Dermatology
                             </a>
                         </li>
                     </ul>
                 </div>
                 <div class="footer-column-contact">
-                    <h3>
+                    <h3 data-i18n="footer.contact">
                         CONTACT
                     </h3>
                     <ul>
                         <li>
-                            <a href="tel:+201000000000">
+                            <a dir="ltr" href="tel:+201000000000">
                                 +20 10 XXXX XXXX
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:hello@adamhassan.example">
+                            <a dir="ltr" href="mailto:hello@adamhassan.example">
                                 hello@adamhassan.example
                             </a>
                         </li>
                         <li class="footer-social-links">
                             <a href="#social" data-detail="social">
-                                Instagram <span class="arrow">↗</span>
+                                <span data-i18n="footer.instagram">Instagram</span> <span class="arrow">↗</span>
                             </a>
                             <a href="#social" data-detail="social">
-                                Facebook <span class="arrow">↗</span>
+                                <span data-i18n="footer.facebook">Facebook</span> <span class="arrow">↗</span>
                             </a>
                         </li>
                     </ul>
@@ -272,22 +284,22 @@
                 <img src="../../assets/Icon/Divider copy.svg" alt="">
                 <div class="footer-bottom-content">
                     <div class="footer-bottom-content-rights">
-                        <p>
+                        <p data-i18n="footer.copyright">
                             © 2026 Adam Hassan Skin Health Clinic
                         </p>
-                        <p>
+                        <p data-i18n="footer.notice">
                             Fictional clinic concept for a design portfolio.
                         </p>
                     </div>
                     <div class="footer-legal-links">
                         <ul>
                             <li>
-                                <a href="#privacy" data-detail="privacy">
+                                <a href="#privacy" data-detail="privacy" data-i18n="footer.privacy">
                                     Privacy Policy
                                 </a>
                             </li>
                             <li>
-                                <a href="#terms" data-detail="terms">
+                                <a href="#terms" data-detail="terms" data-i18n="footer.terms">
                                     Terms
                                 </a>
                             </li>
@@ -304,12 +316,11 @@
                 <h2 class="detail-dialog-title" id="detail-title"></h2>
                 <div class="detail-dialog-body" id="detail-body"></div>
                 <button type="button" class="detail-dialog-close" id="detail-close">
-                    Close <span aria-hidden="true">×</span>
+                    <span data-i18n="dialog.close">Close</span> <span aria-hidden="true">×</span>
                 </button>
             </div>
         </dialog>
 
-        <script src="script.js"></script>
 
     </body>
 

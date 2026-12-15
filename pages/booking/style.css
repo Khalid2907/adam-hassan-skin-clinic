@@ -373,7 +373,7 @@ nav ul a:hover,
 
 }
 
-.steps span {
+.steps span:first-child {
 
     width: 1.625rem;
     height: 1.625rem;
@@ -393,7 +393,7 @@ nav ul a:hover,
 
 }
 
-.steps [aria-current] span {
+.steps [aria-current] span:first-child {
 
     background-color: var(--Primary-green);
     color: var(--Off-white);
@@ -1105,8 +1105,8 @@ footer {
         gap: 1rem;
         position: absolute;
         top: 100%;
-        left: 2.5rem;
-        right: 2.5rem;
+        inset-inline-start: 2.5rem;
+        inset-inline-end: 2.5rem;
         background-color: var(--Off-white);
         border: 1px solid var(--Lightgreen-gray);
         border-radius: 0.5rem;
@@ -1219,7 +1219,7 @@ footer {
 
     }
 
-    .steps span {
+    .steps span:first-child {
 
         width: 1.375rem;
         height: 1.375rem;
@@ -1271,4 +1271,28 @@ footer {
 
     }
 
+}
+
+.days {
+    container-type: inline-size;
+}
+
+.choice .compact-day {
+    display: none;
+}
+
+@container (max-width: 19rem) {
+    .days .choice .compact-day {
+        display: block;
+    }
+
+    .days .choice .full-day {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .slots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

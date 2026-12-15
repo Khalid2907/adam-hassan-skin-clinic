@@ -7,7 +7,7 @@ const start = new Date(2026, 11, 5, 12);
 const times = ['12:00 PM', '1:30 PM', '3:00 PM', '4:30 PM', '5:00 PM', '6:30 PM'];
 const panels = ['visit', 'details', 'review', 'done'];
 
-const format = (date, options) => date.toLocaleDateString('en-GB', options);
+const format = (date, options) => date.toLocaleDateString(i18n.locale, options);
 const longDate = (date) => format(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const shortDate = (date) => format(date, { day: 'numeric', month: 'short' });
 
@@ -58,11 +58,26 @@ let selectedDay = typeof saved.dayOffset === 'number' ? dateAt(saved.dayOffset) 
 let selectedDayOffset = typeof saved.dayOffset === 'number' ? saved.dayOffset : null;
 let selectedTime = saved.time || '';
 
+// Keep the original option values and time slots stable across saved bookings.
+function serviceLabel(value) {
+    const key = ['general', 'acne', 'rejuvenation', 'laser', 'hair', 'screening']
+        .map(id => 'booking.' + id)
+        .find(id => window.clinicLocales.en[id] === value);
+    return key ? i18n.t(key) : value;
+}
+
+function timeLabel(time) {
+    const [hour, minute] = time.split(/[: ]/);
+    const date = dateAt(0);
+    date.setHours(Number(hour) % 12 + (time.endsWith('PM') ? 12 : 0), Number(minute));
+    return date.toLocaleTimeString(i18n.locale, { hour: 'numeric', minute: '2-digit', hour12: true });
+}
+
 function when() {
 
     return selectedDay
-        ? longDate(selectedDay) + (selectedTime ? ' · ' + selectedTime : '')
-        : 'Choose a date and time';
+        ? longDate(selectedDay) + (selectedTime ? ' · ' + timeLabel(selectedTime) : '')
+        : i18n.t('summary.chooseTime');
 
 }
 
@@ -72,7 +87,7 @@ function updateSummary() {
     const currentService = serviceEl ? serviceEl.value : (loadState().service || '');
 
     if ($('summary-service')) {
-        $('summary-service').textContent = currentService || 'Choose a service';
+        $('summary-service').textContent = serviceLabel(currentService) || i18n.t('summary.chooseService');
     }
     if ($('summary-when')) {
         $('summary-when').textContent = when();
@@ -105,14 +120,15 @@ function renderTimes() {
 
     slotsEl.replaceChildren();
     timeHelpEl.textContent = selectedDay
-        ? shortDate(selectedDay) + ' · Cairo local time'
-        : 'Choose a date to see sample times in Cairo local time.';
+        ? i18n.t('calendar.cairo', { date: shortDate(selectedDay) })
+        : i18n.t('calendar.hint');
 
     if (!selectedDay) return;
 
     const options = selectedDay.getDay() === 6 ? times.slice(0, 4) : times;
     for (const time of options) {
-        const button = choice(slotsEl, time, selectedTime === time, () => {
+        const label = timeLabel(time);
+        const button = choice(slotsEl, label, selectedTime === time, () => {
             selectedTime = time;
             saveState({ time: selectedTime });
             for (const item of slotsEl.children) {
@@ -120,7 +136,7 @@ function renderTimes() {
             }
             updateSummary();
         });
-        button.textContent = time;
+        button.textContent = label;
     }
 
 }
@@ -135,7 +151,9 @@ function renderWeek() {
     if (!daysEl || !calendarLabelEl || !previousEl || !nextEl) return;
 
     const offset = week * 7;
-    calendarLabelEl.textContent = shortDate(dateAt(offset)) + ' – ' + shortDate(dateAt(offset + 6)) + ' 2026';
+    calendarLabelEl.textContent = new Intl.DateTimeFormat(i18n.locale, {
+        day: 'numeric', month: 'short', year: 'numeric'
+    }).formatRange(dateAt(offset), dateAt(offset + 6));
     previousEl.disabled = week === 0;
     nextEl.disabled = week === 3;
     daysEl.replaceChildren();
@@ -146,7 +164,7 @@ function renderWeek() {
         const closed = date.getDay() === 5;
         const button = choice(
             daysEl,
-            longDate(date) + (closed ? ', clinic closed' : ''),
+            closed ? i18n.t('calendar.closed', { date: longDate(date) }) : longDate(date),
             selectedDay !== null && +date === +selectedDay,
             () => {
                 if (!selectedDay || +selectedDay !== +date) {
@@ -165,7 +183,11 @@ function renderWeek() {
         );
         const dayLabel = document.createElement('small');
         dayLabel.textContent = format(date, { weekday: 'short' });
-        button.append(dayLabel, String(date.getDate()));
+        dayLabel.className = 'full-day';
+        const compactDay = document.createElement('small');
+        compactDay.className = 'compact-day';
+        compactDay.textContent = format(date, { weekday: 'narrow' });
+        button.append(dayLabel, compactDay, String(date.getDate()));
     }
 
 }
@@ -173,9 +195,9 @@ function renderWeek() {
 function populateReviewFields() {
 
     const state = loadState();
-    const serviceVal = ($('service') && $('service').value) || state.service || 'General dermatology consultation';
-    const whenVal = when() !== 'Choose a date and time' ? when() : (state.when || 'Saturday, 5 December 2026 · 12:00 PM');
-    const nameVal = ($('full-name') && $('full-name').value.trim()) || state.fullName || 'Nour Adel';
+    const serviceVal = serviceLabel($('service')?.value || state.service) || i18n.t('booking.general');
+    const whenVal = selectedDay ? when() : longDate(start) + ' · ' + timeLabel(times[0]);
+    const nameVal = ($('full-name') && $('full-name').value.trim()) || state.fullName || i18n.t('details.sample');
     const phoneVal = ($('phone') && $('phone').value.trim()) || state.phone || '+20 10 0000 0000';
 
     if ($('review-service')) $('review-service').textContent = serviceVal;
@@ -234,124 +256,6 @@ function check(input, valid, errorId) {
 
 }
 
-function initMobileNavigation() {
-
-    const menuButton = document.querySelector('.mobile-menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    const links = document.querySelectorAll('.nav-link');
-
-    if (!menuButton || !navLinks) return;
-
-    menuButton.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('is-open');
-        menuButton.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    links.forEach((link) => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('is-open');
-            menuButton.setAttribute('aria-expanded', 'false');
-        });
-    });
-
-}
-
-function initDetailDialogs() {
-
-    const dialog = $('detail-dialog');
-    if (!dialog) return;
-
-    const eyebrowEl = $('detail-eyebrow');
-    const titleEl = $('detail-title');
-    const bodyEl = $('detail-body');
-    const closeBtn = $('detail-close');
-
-    const DETAILS = {
-        acne: {
-            eyebrow: 'DERMATOLOGY SERVICES',
-            title: 'Acne & Acne Scar Treatment',
-            paragraphs: [
-                'A consultation can look at active breakouts, lingering discoloration and changes in texture. Dr. Adam will review what you’ve already tried and help you plan what to address first.'
-            ]
-        },
-        rejuvenation: {
-            eyebrow: 'DERMATOLOGY SERVICES',
-            title: 'Skin Rejuvenation',
-            paragraphs: [
-                'Discuss changes in tone, texture or signs of ageing. Your consultation covers the options that may suit your skin, expected downtime and what a realistic result looks like.'
-            ]
-        },
-        laser: {
-            eyebrow: 'DERMATOLOGY SERVICES',
-            title: 'Laser Treatments',
-            paragraphs: [
-                'Your first visit includes a discussion of your skin type, treatment goals and any factors that may affect whether a laser procedure is suitable for you.'
-            ]
-        },
-        medical: {
-            eyebrow: 'DERMATOLOGY SERVICES',
-            title: 'Medical Dermatology',
-            paragraphs: [
-                'Dr. Adam will examine the affected area and review your symptoms and history. The visit may cover ongoing concerns such as eczema, rosacea or psoriasis, as well as changes you’ve recently noticed.'
-            ]
-        },
-        social: {
-            eyebrow: 'PORTFOLIO DEMONSTRATION',
-            title: 'Clinic social channels',
-            paragraphs: [
-                'Instagram and Facebook links are placeholders for this fictional clinic.'
-            ]
-        },
-        privacy: {
-            eyebrow: 'PORTFOLIO DEMONSTRATION',
-            title: 'Privacy Policy',
-            paragraphs: [
-                'This Figma prototype simulates an appointment request. The form does not collect or transmit information.'
-            ]
-        },
-        terms: {
-            eyebrow: 'PORTFOLIO DEMONSTRATION',
-            title: 'Terms',
-            paragraphs: [
-                'This project depicts a fictional clinic. Content is provided as a demonstration of the website design.'
-            ]
-        }
-    };
-
-    document.querySelectorAll('[data-detail]').forEach((trigger) => {
-        trigger.addEventListener('click', (event) => {
-            const key = trigger.getAttribute('data-detail');
-            const data = DETAILS[key];
-            if (!data) return;
-
-            event.preventDefault();
-            eyebrowEl.textContent = data.eyebrow;
-            titleEl.textContent = data.title;
-            bodyEl.replaceChildren();
-            data.paragraphs.forEach((text) => {
-                const p = document.createElement('p');
-                p.textContent = text;
-                bodyEl.appendChild(p);
-            });
-
-            if (typeof dialog.showModal === 'function') {
-                dialog.showModal();
-            } else {
-                dialog.setAttribute('open', '');
-            }
-        });
-    });
-
-    if (closeBtn) {
-        closeBtn.addEventListener('click', () => dialog.close());
-    }
-
-    dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) dialog.close();
-    });
-
-}
-
 function initBookingFlow() {
 
     const serviceEl = $('service');
@@ -396,8 +300,7 @@ function initBookingFlow() {
                     service: currentService,
                     week,
                     dayOffset: selectedDayOffset,
-                    time: selectedTime,
-                    when: when()
+                    time: selectedTime
                 });
                 show('details');
                 return;
@@ -419,8 +322,9 @@ function initBookingFlow() {
             const name = $('full-name');
             const phone = $('phone');
             const validName = name.value.trim().length >= 2;
-            const digits = phone.value.replace(/\D/g, '');
-            const validPhone = /^[+\d\s().-]+$/.test(phone.value) && digits.length >= 7 && digits.length <= 15;
+            const normalized = phone.value.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15));
+            const digits = normalized.replace(/\D/g, '');
+            const validPhone = /^[+\d\s().-]+$/.test(normalized) && digits.length >= 7 && digits.length <= 15;
 
             check(name, validName, 'name-error');
             check(phone, validPhone, 'phone-error');
@@ -465,13 +369,15 @@ function initBookingFlow() {
         });
     }
 
-    renderWeek();
-    renderTimes();
-    updateSummary();
-    populateReviewFields();
+    function renderBooking() {
+        renderWeek();
+        renderTimes();
+        updateSummary();
+        populateReviewFields();
+    }
+    document.addEventListener('languagechange', renderBooking);
+    renderBooking();
 
 }
 
-initMobileNavigation();
-initDetailDialogs();
-initBookingFlow();
+document.addEventListener('DOMContentLoaded', initBookingFlow);
